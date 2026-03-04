@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARON Lite</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-mode"> <!-- Default to dark mode -->
+    <div class="app-layout">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="bot-avatar">🤖</div> <!-- Simple bot avatar -->
+                <h2>CARON <span class="lite-text">LITE</span></h2>
+            </div>
+            <button class="new-chat-btn" id="new-chat-btn">
+                <span class="icon">&#9998;</span> <!-- Pen icon -->
+                New Chat
+            </button>
+            <div class="chat-history-container">
+                <h3>Today</h3>
+                <div id="chat-history-list" class="chat-history-list">
+                    <!-- Dynamic chat items will be added here by JS -->
+                    <div class="chat-item active" data-chat-id="chat-1">
+                        <span class="icon">&#128490;</span> <!-- Chat bubble icon -->
+                        <div class="chat-item-content">
+                            <p class="chat-title">New Chat</p>
+                            <span class="chat-date">Today</span>
+                        </div>
+                        <div class="chat-item-actions">
+                            <button class="dots-btn" aria-label="Chat options">&#8942;</button> <!-- Vertical ellipsis -->
+                            <div class="chat-menu">
+                                <button class="rename-chat-btn">Rename</button>
+                                <button class="delete-chat-btn">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="sidebar-footer">
+                <p>CARON Lite</p>
+                <p></p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="app-title">
+                    <h2>CARON <span class="lite-text">LITE</span></h2>
+                    <p>Your AI Assistant by Parth Mahajan</p>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" id="theme-toggle-btn" aria-label="Toggle theme"><span class="icon">&#9728;</span></button> <!-- Sun icon for light/dark mode -->
+                    <button class="action-btn" id="clear-chat-btn" aria-label="Clear chat"><span class="icon">&#128465;</span> Clear Chat</button> <!-- Trash/Clear icon -->
+                </div>
+            </header>
+
+            <section class="chat-window" id="chat-window">
+                <!-- Welcome message, adapted -->
+                <div class="message welcome-message bot-message">
+                    <div class="welcome-card">
+                        <h2>Welcome, Sir! 👋</h2>
+                        <p>Main CARON <span class="lite-text">LITE</span> hoon - aapki AI assistant by Parth Mahajan</p>
+                    </div>
+                </div>
+                <!-- Other messages will be appended here by JavaScript -->
+            </section>
+
+            <footer class="input-area">
+                <div class="prompt-suggestions">
+                    <button class="suggestion-btn">Summarize this</button>
+                    <button class="suggestion-btn">Explain concept</button>
+                    <button class="suggestion-btn">Create flashcards</button>
+                </div>
+                <div class="input-row">
+                    <button class="attach-btn" id="plus-button" aria-label="Upload files"><span class="icon">&#43;</span></button>
+                    <input type="file" id="file-upload-input" multiple hidden>
+                    <textarea id="user-input" placeholder="Type your message here...." aria-label="Chat message input"></textarea>
+                    <button id="send-button" class="send-btn" aria-label="Send message"><span class="icon">&#10148;</span> Send</button>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

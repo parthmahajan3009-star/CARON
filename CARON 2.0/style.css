@@ -1,0 +1,687 @@
+/* --- Professional Gaming Vibes Color Palette --- */
+:root {
+    /* Dark Mode Colors */
+    --bg-dark-main: #121212;             /* Deepest Dark Grey */
+    --bg-dark-sidebar: #1A1A1A;          /* Slightly lighter sidebar */
+    --bg-dark-chat-window: #1E1E1E;      /* Chat area background */
+
+    --text-primary-dark: #E0E0E0;        /* Light Grey for main text */
+    --text-secondary-dark: #A0A0A0;      /* Muted Grey for secondary text */
+    --text-highlight-dark: #00FFFF;      /* Pure Neon Cyan for accents */
+    --text-caron-lite-dark: #ff00ff;     /* Neon Magenta for 'LITE' */
+
+    --border-dark: #3A3A3A;              /* Subdued border color */
+    --input-bg-dark: #2A2A2A;            /* Dark input field background */
+    --button-bg-dark: #4A4A4A;           /* General button background */
+    --button-hover-dark: #5A5A5A;        /* Button hover effect */
+    --button-primary-dark: #00FFFF;      /* Primary action button (Pure Neon Cyan) */
+    --button-primary-hover-dark: #00DCDC;/* Primary button hover (slightly darker cyan) */
+
+    --chat-item-bg-active-dark: #3A3A3A;/* Active chat history item */
+    --chat-item-bg-hover-dark: #2A2A2A; /* Chat history item hover */
+
+    --message-bot-bg-dark: transparent;  /* Bot message background is now transparent */
+    --message-bot-border-dark: #00FFFF;  /* Bot message border is Pure Neon Cyan */
+    --message-user-bg-dark: transparent; /* User message background is transparent */
+    --message-user-border-dark: #00FFFF; /* User message border is Pure Neon Cyan */
+    --message-user-text-dark: #FFFFFF;   /* White text on user message - ensures contrast */
+    --welcome-card-bg-dark: #2A2A2A;     /* Welcome card background */
+}
+
+/* Light Mode Colors */
+body.light-mode {
+    --bg-light-main: #F0F2F5;
+    --bg-light-sidebar: #FFFFFF;
+    --bg-light-chat-window: #FFFFFF;
+
+    --text-primary-light: #333333;
+    --text-secondary-light: #666666;
+    --text-highlight-light: #1E90FF;    /* Dodger Blue */
+    --text-caron-lite-light: #FF69B4;   /* Hot Pink */
+
+    --border-light: #E0E0E0;
+    --input-bg-light: #F8F8F8;
+    --button-bg-light: #E0E0E0;
+    --button-hover-light: #D0D0D0;
+    --button-primary-light: #1E90FF;
+    --button-primary-hover-light: #187BCD;
+
+    --chat-item-bg-active-light: #E8F0FE;
+    --chat-item-bg-hover-light: #F5F5F5;
+
+    --message-bot-bg-light: #E0E0E0;    /* Bot message background solid in light mode */
+    --message-bot-border-light: #E0E0E0;/* Bot message border solid in light mode */
+    --message-user-bg-light: #1E90FF;    /* Solid blue for user message in light mode */
+    --message-user-border-light: #1E90FF; /* Border matches background for light mode user message */
+    --message-user-text-light: #FFFFFF;
+    --welcome-card-bg-light: #F0F8FF;
+}
+
+
+/* General variables that switch based on mode (Dark, default) */
+body:not(.light-mode) {
+    --app-bg: var(--bg-dark-main);
+    --sidebar-bg: var(--bg-dark-sidebar);
+    --chat-window-bg: var(--bg-dark-chat-window);
+    --text-color: var(--text-primary-dark);
+    --text-muted: var(--text-secondary-dark);
+    --text-accent: var(--text-highlight-dark);
+    --text-lite: var(--text-caron-lite-dark);
+    --border-color: var(--border-dark);
+    --input-bg: var(--input-bg-dark);
+    --btn-bg: var(--button-bg-dark);
+    --btn-hover: var(--button-hover-dark);
+    --btn-primary: var(--button-primary-dark);
+    --btn-primary-hover: var(--button-primary-hover-dark);
+    --chat-item-active-bg: var(--chat-item-bg-active-dark);
+    --chat-item-hover-bg: var(--chat-item-hover-bg-dark);
+    --message-bot-bg: var(--message-bot-bg-dark);
+    --message-bot-border: var(--message-bot-border-dark);
+    --message-user-bg: var(--message-user-bg-dark);
+    --message-user-border: var(--message-user-border-dark);
+    --message-user-text: var(--message-user-text-dark);
+    --welcome-card-bg: var(--welcome-card-bg-dark);
+}
+
+
+/* Basic Resets & Global Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-color);
+    background-color: var(--app-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Smooth theme transition */
+}
+
+/* App Layout */
+.app-layout {
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    max-width: 1400px;
+    background-color: var(--app-bg);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Sidebar Styling --- */
+.sidebar {
+    width: 280px;
+    background-color: var(--sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border-right: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.bot-avatar {
+    font-size: 2em;
+    margin-right: 10px;
+    line-height: 1; /* Aligns emoji better */
+}
+
+.sidebar-header h2 {
+    font-size: 1.4em;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.lite-text {
+    color: var(--text-lite);
+    font-weight: bold;
+}
+
+.new-chat-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 15px;
+    background-color: var(--btn-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    margin-bottom: 20px;
+    box-shadow: 0 0 10px var(--btn-primary); /* Gaming glow */
+    /* --- NEW: Black outline for text --- */
+    text-shadow:
+        -1px -1px 0 #000,
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+    /* ---------------------------------- */
+}
+
+.new-chat-btn:hover {
+    background-color: var(--btn-primary-hover);
+    transform: translateY(-2px); /* Slight lift effect */
+    box-shadow: 0 0 15px var(--btn-primary-hover);
+}
+
+.new-chat-btn .icon {
+    margin-right: 10px;
+    font-size: 1.1em;
+}
+
+.chat-history-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.chat-history-container h3 {
+    font-size: 0.9em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+    padding-left: 10px;
+}
+
+.chat-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chat-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    background-color: transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    position: relative; /* For the menu */
+}
+
+.chat-item:hover {
+    background-color: var(--chat-item-hover-bg);
+}
+
+.chat-item.active {
+    background-color: var(--chat-item-active-bg);
+}
+
+.chat-item .icon {
+    margin-right: 12px;
+    font-size: 1.1em;
+    color: var(--text-accent);
+}
+
+.chat-item-content {
+    flex-grow: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-right: 10px; /* Adjusted padding to prevent overlap with dots */
+}
+
+.chat-item-content .chat-title {
+    font-size: 0.95em;
+    font-weight: 500;
+    color: var(--text-color);
+    margin-bottom: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-item-content .chat-date {
+    font-size: 0.75em;
+    color: var(--text-muted);
+}
+
+/* Chat Item Actions (Dots Button and Menu) */
+.chat-item-actions {
+    position: relative; /* Changed to relative to contain menu */
+    margin-left: auto; /* Push to the right */
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+.dots-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2em;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.dots-btn:hover {
+    color: var(--text-accent);
+    background-color: var(--btn-bg);
+}
+
+.chat-menu {
+    position: absolute;
+    right: 0; /* Align to the right of the dots button */
+    bottom: calc(100% + 5px); /* Appear above the dots button, with a small gap */
+    background-color: var(--sidebar-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    display: flex; /* Changed to flex for proper column layout */
+    flex-direction: column;
+    z-index: 10;
+    min-width: 120px;
+    overflow: hidden;
+    display: none; /* Hidden by default */
+}
+
+.chat-menu button {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    padding: 10px 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-size: 0.9em;
+}
+
+.chat-menu button:hover {
+    background-color: var(--chat-item-hover-bg);
+    color: var(--text-accent);
+}
+
+.sidebar-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    margin-top: 20px;
+    text-align: center;
+    font-size: 0.8em;
+    color: var(--text-muted);
+}
+
+/* --- Main Content Area Styling --- */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--chat-window-bg);
+    transition: background-color 0.3s ease;
+}
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 25px;
+    background-color: var(--sidebar-bg);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.main-header .app-title h2 {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.main-header .app-title p {
+    font-size: 0.8em;
+    color: var(--text-muted);
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 0.9em;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.action-btn:hover {
+    background-color: var(--btn-bg);
+    color: var(--text-accent);
+}
+
+.action-btn .icon {
+    margin-right: 5px;
+}
+
+/* Chat Window Styling */
+.chat-window {
+    flex-grow: 1;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Message Styling */
+.message {
+    display: flex;
+    flex-direction: column;
+    max-width: 70%;
+    margin-bottom: 15px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    line-height: 1.4;
+    word-wrap: break-word;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); /* Subtle message shadow */
+}
+
+.message p {
+    margin: 0;
+}
+
+.timestamp {
+    font-size: 0.7em;
+    color: var(--text-muted);
+    margin-top: 5px;
+    align-self: flex-end;
+}
+
+/* Bot Message Specific Styling (Left Aligned) */
+.bot-message {
+    background-color: var(--message-bot-bg); /* Now transparent */
+    border: 1px solid var(--message-bot-border); /* Cyan outline */
+    align-self: flex-start;
+    color: var(--text-color); /* Kept text light for readability */
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3); /* Cyan glow */
+}
+
+/* User Message Specific Styling (Right Aligned) */
+.user-message {
+    background-color: var(--message-user-bg); /* Transparent */
+    border: 1px solid var(--message-user-border); /* Cyan outline */
+    align-self: flex-end;
+    color: var(--message-user-text); /* White text */
+    box-shadow: 0 0 8px rgba(0, 255, 255, 0.3); /* Cyan glow around transparent box */
+}
+
+/* Welcome Message Specific Styling */
+.welcome-message {
+    max-width: 700px;
+    margin: auto;
+    background-color: transparent;
+    align-self: center;
+    box-shadow: none; /* No extra shadow here */
+    border: none; /* No border for welcome message */
+}
+
+.welcome-card {
+    background-color: var(--welcome-card-bg);
+    padding: 30px 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-card h2 {
+    font-size: 2em;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.welcome-card p {
+    font-size: 1.1em;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 0;
+}
+
+
+/* --- Input Area Styling --- */
+.input-area {
+    display: flex;
+    flex-direction: column; /* Suggestions above input bar */
+    padding: 15px 25px;
+    background-color: var(--sidebar-bg);
+    border-top: 1px solid var(--border-color);
+    gap: 10px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.prompt-suggestions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.suggestion-btn {
+    background-color: var(--btn-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.suggestion-btn:hover {
+    background-color: var(--btn-hover);
+    color: var(--text-accent);
+    border-color: var(--text-accent);
+}
+
+.input-row {
+    display: flex;
+    align-items: flex-end; /* Align items to bottom for textarea */
+    gap: 10px;
+}
+
+.attach-btn, .send-btn {
+    background-color: var(--btn-bg);
+    border: none;
+    border-radius: 8px;
+    color: var(--text-color);
+    font-size: 1em;
+    padding: 12px; /* Uniform padding for icon buttons */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    flex-shrink: 0;
+    line-height: 1; /* For better icon alignment */
+    height: 45px; /* Fixed height to match textarea min-height */
+    width: 45px; /* Fixed width */
+}
+
+.send-btn {
+    background-color: var(--btn-primary);
+    color: #FFFFFF;
+    padding: 12px 20px; /* Wider for send */
+    box-shadow: 0 0 10px var(--btn-primary); /* Send button glow */
+    width: auto; /* Let content define width */
+}
+
+.attach-btn:hover {
+    background-color: var(--btn-hover);
+    color: var(--text-accent);
+}
+.send-btn:hover {
+    background-color: var(--btn-primary-hover);
+    box-shadow: 0 0 15px var(--btn-primary-hover);
+}
+
+
+textarea#user-input {
+    flex-grow: 1;
+    min-height: 45px; /* Minimum height */
+    max-height: 150px; /* Max height before scroll */
+    padding: 12px 18px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1em;
+    color: var(--text-color);
+    outline: none;
+    resize: none; /* Changed to none for better control, JS handles resizing */
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+    line-height: 1.4;
+}
+
+textarea#user-input::placeholder {
+    color: var(--text-muted);
+    opacity: 0.8;
+}
+
+textarea#user-input:focus {
+    border-color: var(--btn-primary);
+    box-shadow: 0 0 5px var(--btn-primary);
+}
+
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .app-layout {
+        flex-direction: column;
+        border-radius: 0;
+        height: 100vh;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+    }
+
+    .sidebar-header {
+        justify-content: center;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+    }
+    .bot-avatar {
+        font-size: 1.5em; /* Smaller avatar on mobile */
+    }
+    .sidebar-header h2 {
+        font-size: 1.2em; /* Smaller title */
+    }
+
+    .new-chat-btn {
+        margin-bottom: 10px;
+        padding: 10px 15px;
+        font-size: 0.9em;
+    }
+
+    .chat-history-container {
+        display: none; /* Hide chat history on small screens */
+    }
+    
+    .sidebar-footer {
+        display: none; /* Hide footer on small screens */
+    }
+
+    .main-content {
+        flex-grow: 1;
+        width: 100%;
+    }
+
+    .main-header {
+        padding: 10px 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .main-header .app-title {
+        flex-basis: 100%;
+        text-align: center;
+    }
+    .main-header .app-title h2 {
+        font-size: 1em;
+    }
+    .main-header .app-title p {
+        font-size: 0.7em;
+    }
+    .main-header .header-actions {
+        flex-basis: 100%;
+        justify-content: center;
+        display: flex;
+    }
+    .action-btn {
+        font-size: 0.8em;
+        padding: 6px 10px;
+    }
+
+    .chat-window {
+        padding: 15px;
+    }
+
+    .message {
+        max-width: 95%;
+        padding: 10px 15px;
+    }
+    .welcome-message {
+        max-width: 95%;
+        margin: 15px auto;
+    }
+    .welcome-card {
+        padding: 20px 25px;
+    }
+    .welcome-card h2 {
+        font-size: 1.5em;
+    }
+    .welcome-card p {
+        font-size: 0.9em;
+    }
+
+
+    .input-area {
+        padding: 10px 15px;
+        gap: 8px;
+    }
+    .prompt-suggestions {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 5px;
+    }
+    .suggestion-btn {
+        padding: 6px 12px;
+        font-size: 0.75em;
+    }
+
+    .input-row {
+        gap: 8px;
+    }
+    .attach-btn, .send-btn {
+        padding: 10px 12px;
+        font-size: 0.9em;
+        height: 40px; /* Match textarea min-height for mobile */
+        width: 40px;
+    }
+    textarea#user-input {
+        padding: 10px 15px;
+        font-size: 0.9em;
+        min-height: 40px;
+    }
+}
